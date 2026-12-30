@@ -1,0 +1,59 @@
+# Fixture de pruebas del runtime: proceso genérico de solicitud. No es un caso de negocio.
+id: WF-TST-001
+nombre: Solicitud genérica de prueba
+entrada:
+  campos:
+    solicitante: {tipo: texto, requerido: true}
+    monto: {tipo: numero, requerido: true}
+    categoria: {tipo: texto, requerido: true, valores: [compra, servicio]}
+    detalle: {tipo: texto}
+  clave_idempotencia: [solicitante, monto, categoria]
+permisos:
+  - conector: registro
+    acciones: [agregar, borrar_todo]
+limites:
+  costo_max_usd: 1.0
+  pasos_ia_max: 2
+  reintentos_ia: 1
+pasos:
+  - id: validar
+    tipo: regla
+    validaciones:
+      - expr: entrada.monto > 0
+        mensaje: El monto debe ser positivo
+      - expr: entrada.monto <= reglas.monto_maximo
+        mensaje: El monto supera el máximo permitido
+      - expr: not vacio(entrada.detalle)
+        mensaje: Conviene agregar un detalle
+        severidad: advertencia
+    calculos:
+      requiere_aprobacion: entrada.monto >= reglas.umbral_aprobacion
+      monto_con_iva: redondear(entrada.monto * 1.21, 2)
+  - id: clasificar
+    tipo: ia
+    prompt: prompts/clasificar.md
+    datos:
+      monto: =entrada.monto
+      categoria: =entrada.categoria
+    salida_esquema:
+      type: object
+      required: [prioridad, resumen]
+      properties:
+        prioridad: {enum: [alta, media, baja]}
+        resumen: {type: string}
+  - id: aprobacion
+    tipo: humano
+    cuando: calc.requiere_aprobacion
+    rol: owner
+    pregunta: "¿Aprobás la solicitud de {{ entrada.solicitante }} por {{ entrada.monto | moneda }}?"
+  - id: registrar
+    tipo: integracion
+    conector: registro
+    accion: agregar
+    parametros:
+      solicitante: =entrada.solicitante
+      prioridad: =pasos.clasificar.prioridad
+  - id: informe
+    tipo: salida
+    plantilla: plantillas/informe.md.j2
+    archivo: informe.md

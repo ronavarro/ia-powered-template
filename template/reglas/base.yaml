@@ -1,0 +1,16 @@
+# =============================================================================
+# Reglas del proceso — NIVEL 2 (las valida el owner).
+#
+# Cada regla: valor, descripcion, editable_por (referente | owner) y, si el referente puede
+# moverla, el rango o valores_permitidos dentro de los cuales hacerlo sin aprobación del owner.
+# Cambiar un valor dentro de lo permitido al referente es nivel 1; cualquier otro cambio, nivel 2.
+# Las unidades pueden ajustar valores en reglas/<unidad>.yaml (mismas restricciones).
+# =============================================================================
+
+# COMPLETAR: reglas relevadas. Ejemplo:
+# umbral_revision:
+#   valor: 1000000
+#   descripcion: Monto desde el cual la revisión del owner es obligatoria
+#   unidad_medida: ARS
+#   editable_por: referente
+#   rango: [500000, 5000000]

@@ -1,0 +1,21 @@
+{#- Plantilla de salida — NIVEL 1: el referente puede ajustar estructura, títulos y redacción.
+    Variables: entrada, calc, pasos, reglas, unidad, ejecucion. Filtros: moneda, porcentaje, numero. -#}
+# Resultado — {{ unidad.nombre }}
+
+**Solicitante:** {{ entrada.solicitante }}
+**Ejecución:** {{ ejecucion.id }} · versión {{ ejecucion.version }}
+
+## Resumen
+{{ pasos.analizar.resumen }}
+
+## Observaciones
+{% for o in pasos.analizar.observaciones %}
+- {{ o }}
+{% endfor %}
+{% if ejecucion.advertencias %}
+
+## Advertencias
+{% for a in ejecucion.advertencias %}
+- {{ a }}
+{% endfor %}
+{% endif %}

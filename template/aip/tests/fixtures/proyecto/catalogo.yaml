@@ -1,0 +1,10 @@
+id: WF-TST-001
+proposito: Fixture de pruebas
+area: Pruebas
+unidades: [norte, sur]
+owner: Owner Prueba
+referente: Referente Prueba
+mantenedor: Mantenedor Prueba
+autonomia: {nivel1: referente, nivel2: owner, nivel3: tecnico}
+kpi: [tiempo por resultado aceptado]
+estado: piloto

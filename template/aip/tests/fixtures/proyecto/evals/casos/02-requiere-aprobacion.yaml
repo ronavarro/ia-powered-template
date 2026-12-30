@@ -1,0 +1,12 @@
+nombre: Solicitud sobre el umbral pasa por aprobación
+unidad: norte
+entrada: {solicitante: Beto, monto: 3000, categoria: servicio, detalle: Consultoría}
+respuestas_ia:
+  clasificar: {prioridad: alta, resumen: Servicio relevante}
+aprobaciones:
+  aprobacion: aprobar
+esperado:
+  estado: completado
+  checks:
+    - calc.requiere_aprobacion
+    - pasos.aprobacion.decision == "aprobar"

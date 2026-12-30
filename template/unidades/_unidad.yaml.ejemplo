@@ -1,0 +1,8 @@
+# Copiar como unidades/<id>.yaml para sumar una unidad (nivel 3: cambia quién usa el workflow
+# y con qué conexiones).
+id: ejemplo
+nombre: Unidad de ejemplo
+referente: Nombre Apellido
+owner: Nombre Apellido
+conexiones_habilitadas: []   # conectores de «permisos» que esta unidad puede usar
+notas: Particularidades de la unidad (fuentes, formatos, horarios).

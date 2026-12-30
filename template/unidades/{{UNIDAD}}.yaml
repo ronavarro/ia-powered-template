@@ -1,0 +1,5 @@
+id: {{UNIDAD}}
+nombre: "{{UNIDAD_NOMBRE}}"
+referente: "{{REFERENTE}}"
+owner: "{{OWNER}}"
+conexiones_habilitadas: []

@@ -1,0 +1,9 @@
+umbral_aprobacion:
+  valor: 1000
+  descripcion: Monto desde el cual se requiere aprobación del owner
+  editable_por: referente
+  rango: [500, 5000]
+monto_maximo:
+  valor: 100000
+  descripcion: Monto máximo aceptado por el proceso
+  editable_por: owner

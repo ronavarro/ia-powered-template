@@ -1,0 +1,22 @@
+# Ficha del workflow en el catálogo DAGMA. La mantiene el mantenedor técnico (nivel 3).
+# `python -m aip catalogo` la imprime con la versión activa, pasos y permisos.
+id: {{WORKFLOW_ID}}
+proposito: "{{WORKFLOW_NOMBRE}}"
+area: "{{AREA}}"
+unidades: [{{UNIDAD}}]
+owner: "{{OWNER}}"                 # acepta resultados y responde por uso e impacto
+referente: "{{REFERENTE}}"         # aporta contexto, prueba y publica cambios habilitados
+mantenedor: "{{MANTENEDOR}}"       # mantiene base, integraciones y versiones
+soporte: "COMPLETAR: quién recibe alertas y pausa"
+autonomia:
+  nivel1: referente publica con evaluaciones en verde
+  nivel2: owner valida; revisión técnica si cambia alcance u operación
+  nivel3: revisión técnica + dueño de datos/sistema
+kpi:
+  - "COMPLETAR: tiempo total por resultado aceptado (vs. proceso manual)"
+  - "COMPLETAR: errores, omisiones y correcciones"
+estado: relevamiento               # relevamiento | construccion | piloto | activo | pausado | retirado
+costo_mensual_estimado_usd: null
+template:
+  nombre: dagma-aipowered-template
+  version: "{{TEMPLATE_VERSION}}"

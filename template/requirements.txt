@@ -1,0 +1,6 @@
+# Runtime del Motor 2 (aip). Versiones mínimas probadas.
+PyYAML>=6.0
+Jinja2>=3.1
+jsonschema>=4.17
+# Desarrollo
+pytest>=7.4

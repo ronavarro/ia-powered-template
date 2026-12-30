@@ -1,0 +1,13 @@
+nombre: Solicitud bajo el umbral se completa sin aprobación
+unidad: norte
+entrada: {solicitante: Ana, monto: 500, categoria: compra, detalle: Insumos}
+respuestas_ia:
+  clasificar: {prioridad: baja, resumen: Compra menor de insumos}
+esperado:
+  estado: completado
+  pasos_omitidos: [aprobacion]
+  checks:
+    - calc.monto_con_iva == 605
+    - pasos.clasificar.prioridad == "baja"
+  salida_contiene:
+    informe: ["Compra menor de insumos"]

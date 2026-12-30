@@ -1,0 +1,60 @@
+# =============================================================================
+# Definición del workflow — NIVEL 3 (capacidades): pasos, conexiones y permisos.
+# Lo modifica el constructor con revisión técnica. El referente NO edita este archivo.
+#
+# Tipos de paso: regla | ia | humano | integracion | salida  (ver docs/definicion.md)
+# Expresiones: entrada.<campo>, reglas.<regla>, calc.<calculo>, pasos.<paso>.<campo>, unidad.id
+# En «datos» y «parametros», un valor que empieza con "=" es una expresión.
+# =============================================================================
+id: {{WORKFLOW_ID}}
+nombre: "{{WORKFLOW_NOMBRE}}"
+descripcion: "COMPLETAR: qué resultado produce el workflow, para quién y con qué disparador."
+
+entrada:
+  campos:
+    # COMPLETAR: campos que recibe una ejecución (relevados con /relevar).
+    solicitante: {tipo: texto, requerido: true, descripcion: Persona o área que pide}
+    descripcion: {tipo: texto, requerido: true, descripcion: Qué se pide}
+  clave_idempotencia: [solicitante, descripcion]   # evita procesar dos veces lo mismo
+
+permisos: []          # conexiones y acciones autorizadas (nivel 3). Ej: {conector: archivos, acciones: [leer_texto]}
+
+limites:
+  costo_max_usd: 1.0          # COMPLETAR: tope por ejecución acordado con el owner
+  pasos_ia_max: 3
+  reintentos_ia: 1
+  tokens_salida_max: 2000
+
+pasos:
+  - id: validar
+    tipo: regla
+    descripcion: Validaciones y cálculos verificables. Los números salen de acá, no de la IA.
+    validaciones:
+      - expr: not vacio(entrada.descripcion)
+        mensaje: La solicitud necesita una descripción
+    calculos:
+      largo_descripcion: len(entrada.descripcion)
+
+  - id: analizar
+    tipo: ia
+    descripcion: "COMPLETAR: qué interpreta o propone la IA sobre la evidencia."
+    prompt: prompts/analizar.md
+    contexto: [holding, workflow, unidad]
+    datos:
+      descripcion: =entrada.descripcion
+    salida_esquema:
+      type: object
+      required: [resumen, observaciones]
+      properties:
+        resumen: {type: string}
+        observaciones: {type: array, items: {type: string}}
+
+  - id: revision
+    tipo: humano
+    rol: referente
+    pregunta: "¿Validás el análisis de la solicitud de {{ entrada.solicitante }}?"
+
+  - id: resultado
+    tipo: salida
+    plantilla: plantillas/resultado.md.j2
+    archivo: resultado.md

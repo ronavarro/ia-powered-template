@@ -1,0 +1,6 @@
+nombre: Monto negativo se rechaza en validación
+unidad: norte
+entrada: {solicitante: Caro, monto: -5, categoria: compra}
+esperado:
+  estado: error_validacion
+  errores_contienen: ["positivo"]
